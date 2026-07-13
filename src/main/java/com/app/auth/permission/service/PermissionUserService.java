@@ -4,6 +4,7 @@ import com.app.auth.permission.repository.PermissionUserRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
+import com.app.auth.permission.controller.permission.response.CodeResponse;
 import com.app.auth.permission.entity.Permission;
 import lombok.AllArgsConstructor;
 
@@ -18,7 +19,9 @@ public class PermissionUserService {
             .toList();
     }
 
-    public List<String> getPermissionCodesByUserId(Long userId) {
-        return permissionUserRepository.getCodesByUserId(userId);
+    public List<CodeResponse> getPermissionCodesByUserId(Long userId) {
+        return List.copyOf(getPermissionsByUserId(userId)).stream()
+            .map(permission -> new CodeResponse(permission.getCode()))
+            .toList();
     }
 }
